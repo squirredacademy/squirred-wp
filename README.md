@@ -20,7 +20,7 @@ The footer shows the registered company name, number and office. UK company webs
 
 ## Forms
 
-Set `FORM_ENDPOINT` at the top of `assets/site.js` to the address your form service gives you. While it is empty, forms open the visitor's email app with a message to admin@squirred.com.
+All forms send to one [Formspree](https://formspree.io) form, set in each form's `action`. Formspree emails the messages to the company inbox. To change it, replace the address on the home, Courses, Contact and Student feedback pages. If you change provider, update the privacy policy too.
 
 ## Photos
 

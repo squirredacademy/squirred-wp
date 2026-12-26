@@ -1,9 +1,7 @@
-// Paste your form service address here, e.g. "https://formspree.io/f/abcdwxyz".
-// While this is empty, forms open the visitor's email app with the message filled in.
-const FORM_ENDPOINT = "";
+// Each form sends to the Formspree address in its "action" attribute.
 const EMAIL = "admin@squirred.com";
 
-document.querySelectorAll("form[data-subject]").forEach((form) => {
+document.querySelectorAll("form.web").forEach((form) => {
   const status = form.querySelector(".status");
   const checks = [...form.querySelectorAll("[data-need-one] input")];
   const checkOne = () => checks[0]?.setCustomValidity(
@@ -15,21 +13,13 @@ document.querySelectorAll("form[data-subject]").forEach((form) => {
     event.preventDefault();
     const data = new FormData(form);
     if (data.get("_gotcha")) return;
-    data.delete("_gotcha");
-    const subject = form.dataset.subject;
-
-    if (!FORM_ENDPOINT) {
-      const lines = [...new Set(data.keys())].map((k) => `${k}: ${data.getAll(k).join(", ")}`);
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
-      status.textContent = `Your email app should open with your message ready to send. If it doesn't, email ${EMAIL}.`;
-      return;
-    }
+    // Send several ticked boxes as one answer.
+    for (const name of new Set(checks.map((c) => c.name))) data.set(name, data.getAll(name).join(", "));
+    data.set("_replyto", data.get("Email"));
     const button = form.querySelector("button");
     button.disabled = true;
-    data.append("_subject", subject);
-    data.append("_replyto", data.get("Email"));
     try {
-      const reply = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      const reply = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!reply.ok) throw new Error(reply.status);
       form.reset();
       checkOne();

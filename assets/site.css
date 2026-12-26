@@ -115,7 +115,7 @@ form{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem 1.1rem;font-size
 form>*{grid-column:1/-1;min-width:0}
 .s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}
 label,legend{display:block;font-weight:500;color:var(--maroon);padding:0}
-input:not([type=radio],[type=checkbox]),select,textarea{display:block;width:100%;margin-top:.3rem;font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1px solid #8C7466;border-radius:.4rem;padding:.6rem .75rem}
+input:not([type=radio],[type=checkbox],[type=hidden]),select,textarea{display:block;width:100%;margin-top:.3rem;font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1px solid #8C7466;border-radius:.4rem;padding:.6rem .75rem}
 input,select{min-height:2.85rem}
 textarea{resize:vertical}
 fieldset{border:0;margin:0;padding:0}
