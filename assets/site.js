@@ -1,11 +1,48 @@
 // Each form sends to the Formspree address in its "action" attribute.
 const EMAIL = "admin@squirred.com";
 
+// Messages this script shows, in the language of the page.
+const TEXT = {
+  en: {
+    chooseOne: "Choose at least one option.",
+    sent: "Message sent. We'll reply using the contact details you gave.",
+    failed: `Your message wasn't sent. Try again, or email ${EMAIL}.`,
+    cookieChoice: "Cookie choice",
+    cookieQuestion: "Can we use Google Analytics cookies to count visits and improve this site?",
+    privacy: "Privacy policy",
+    accept: "Accept",
+    reject: "Reject",
+    cookieSettings: "Cookie settings",
+  },
+  zh: {
+    chooseOne: "请至少选择一项。",
+    sent: "留言已发送。我们会通过您提供的联系方式回复您。",
+    failed: `留言未能发送。请重试，或发送电子邮件至 ${EMAIL}。`,
+    cookieChoice: "Cookie 选择",
+    cookieQuestion: "我们可以使用 Google Analytics Cookie 来统计访问量并改进本网站吗？",
+    privacy: "隐私政策",
+    accept: "接受",
+    reject: "拒绝",
+    cookieSettings: "Cookie 设置",
+  },
+  ar: {
+    chooseOne: "اختر خيارًا واحدًا على الأقل.",
+    sent: "تم إرسال الرسالة. سنرد عليك عبر بيانات التواصل التي قدمتها.",
+    failed: `لم يتم إرسال رسالتك. حاول مرة أخرى أو راسلنا على ${EMAIL}.`,
+    cookieChoice: "خيار ملفات تعريف الارتباط",
+    cookieQuestion: "هل يمكننا استخدام ملفات تعريف الارتباط من Google Analytics لإحصاء الزيارات وتحسين هذا الموقع؟",
+    privacy: "سياسة الخصوصية",
+    accept: "موافقة",
+    reject: "رفض",
+    cookieSettings: "إعدادات ملفات تعريف الارتباط",
+  },
+}[document.documentElement.lang.slice(0, 2)];
+
 document.querySelectorAll("form.web").forEach((form) => {
   const status = form.querySelector(".status");
   const checks = [...form.querySelectorAll("[data-need-one] input")];
   const checkOne = () => checks[0]?.setCustomValidity(
-    checks.some((c) => c.checked) ? "" : "Choose at least one option.");
+    checks.some((c) => c.checked) ? "" : TEXT.chooseOne);
   checks.forEach((c) => c.addEventListener("change", checkOne));
   checkOne();
 
@@ -23,9 +60,9 @@ document.querySelectorAll("form.web").forEach((form) => {
       if (!reply.ok) throw new Error(reply.status);
       form.reset();
       checkOne();
-      status.textContent = "Message sent. We'll reply using the contact details you gave.";
+      status.textContent = TEXT.sent;
     } catch {
-      status.textContent = `Your message wasn't sent. Try again, or email ${EMAIL}.`;
+      status.textContent = TEXT.failed;
     }
     button.disabled = false;
   });
@@ -36,12 +73,6 @@ document.querySelectorAll("[data-course]").forEach((link) => {
   link.addEventListener("click", () => {
     document.querySelector('[name="Course type"]').value = link.dataset.course;
   });
-});
-
-const pause = document.querySelector(".pause");
-pause?.addEventListener("click", () => {
-  const paused = document.querySelector(".hero").classList.toggle("paused");
-  pause.textContent = paused ? "Play motion" : "Pause motion";
 });
 
 // Visitor statistics: the Google Analytics Measurement ID.
@@ -90,9 +121,9 @@ if (ANALYTICS_ID) {
 
   const banner = document.createElement("section");
   banner.className = "cookies";
-  banner.setAttribute("aria-label", "Cookie choice");
-  banner.innerHTML = `<p>Can we use Google Analytics cookies to count visits and improve this site? <a href="${privacyPage}">Privacy policy</a></p>
-    <div><button class="btn light" type="button" value="yes">Accept</button><button class="btn light" type="button" value="no">Reject</button></div>`;
+  banner.setAttribute("aria-label", TEXT.cookieChoice);
+  banner.innerHTML = `<p>${TEXT.cookieQuestion} <a href="${privacyPage}">${TEXT.privacy}</a></p>
+    <div><button class="btn light" type="button" value="yes">${TEXT.accept}</button><button class="btn light" type="button" value="no">${TEXT.reject}</button></div>`;
   banner.addEventListener("click", (event) => {
     const choice = event.target.value;
     if (!choice) return;
@@ -104,7 +135,7 @@ if (ANALYTICS_ID) {
   });
 
   const item = document.createElement("li");
-  item.innerHTML = '<button class="linkish" type="button">Cookie settings</button>';
+  item.innerHTML = `<button class="linkish" type="button">${TEXT.cookieSettings}</button>`;
   item.firstChild.addEventListener("click", () => {
     document.body.append(banner);
     banner.querySelector("button").focus();

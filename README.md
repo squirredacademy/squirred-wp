@@ -1,6 +1,6 @@
 # Squirred House website
 
-The website for [squirred.com](https://squirred.com): plain HTML and CSS, with no build step.
+The website for [squirred.com](https://squirred.com): plain HTML and CSS. The English pages are edited by hand, and the Chinese and Arabic pages are made from them.
 
 | Page | File |
 |---|---|
@@ -13,6 +13,18 @@ The website for [squirred.com](https://squirred.com): plain HTML and CSS, with n
 | Student feedback (not in the menu) | `form/student-feedback-form/index.html` |
 
 Colours, type and layout are in `assets/site.css`. The header and footer are repeated in each page, so change them in all seven files.
+
+## Languages
+
+`zh/` (Simplified Chinese) and `ar/` (Arabic, right to left) are generated, so don't edit them by hand. After any change to an English page:
+
+1. Run `python3 tools/build-languages.py`. It lists any sentence that has no translation.
+2. Add those to `tools/zh.json` and `tools/ar.json`, then run it again.
+3. Commit the English, Chinese and Arabic pages together.
+
+Course titles stay in English with the translation beside them. They are under `courses` in the same two files. Form answers such as the course name are sent in English from every language, and the email subject says which language page was used. Short messages shown by `assets/site.js` are translated at the top of that file.
+
+The Arabic font is IBM Plex Sans Arabic, free under the licence in `assets/fonts/`.
 
 `assets/motif.svg` and `assets/motif-dark.svg` are the icon patterns behind the light and maroon sections.
 
