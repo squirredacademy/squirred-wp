@@ -155,7 +155,6 @@ html:lang(ar) :is(body,.btn){font-family:Poppins,"Plex Arabic",system-ui,sans-se
 [dir=rtl] body{line-height:1.75}
 [dir=rtl] .tile bdi{text-align:right}
 [dir=rtl] .banner::after{transform:scaleX(-1)}
-[dir=rtl] a[href^="tel:"]{direction:ltr;unicode-bidi:isolate}
 [dir=rtl] input:is([type=email],[type=tel]){direction:ltr;text-align:right}
 
 @media(max-width:1000px){.row4{grid-template-columns:1fr 1fr}.also{grid-template-columns:1fr 1fr;justify-content:start}.s2,.s3,.s4,.s5,.s6{grid-column:span 6}}
