@@ -32,7 +32,7 @@ The footer shows the registered company name, number and office. UK company webs
 
 ## Forms
 
-All forms send to one [Formspree](https://formspree.io) form, set in each form's `action`. Formspree emails the messages to the company inbox. To change it, replace the address on the home, Courses, Contact and Student feedback pages. If you change provider, update the privacy policy too.
+All forms send to one [Formspree](https://formspree.io) form, set in each form's `action`. Formspree emails the messages to the company inbox. To change it, replace the address on the Courses, Contact and Student feedback pages. If you change provider, update the privacy policy too.
 
 ## Visitor statistics
 
