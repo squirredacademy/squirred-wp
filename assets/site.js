@@ -39,3 +39,9 @@ document.querySelectorAll("form[data-subject]").forEach((form) => {
     button.disabled = false;
   });
 });
+
+const pause = document.querySelector(".pause");
+pause?.addEventListener("click", () => {
+  const paused = document.querySelector(".gallery").classList.toggle("paused");
+  pause.textContent = paused ? "Play photos" : "Pause photos";
+});

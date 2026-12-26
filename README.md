@@ -9,13 +9,24 @@ The website for [squirred.com](https://squirred.com): plain HTML and CSS, with n
 | Courses | `services/index.html` |
 | FAQ | `faq/index.html` |
 | Contact | `contact/index.html` |
+| Privacy policy | `privacy/index.html` |
 | Student feedback (not in the menu) | `form/student-feedback-form/index.html` |
 
-Colours, type and layout are in `assets/site.css`. The header and footer are repeated in each page, so change them in all six files.
+Colours, type and layout are in `assets/site.css`. The header and footer are repeated in each page, so change them in all seven files.
 
 ## Forms
 
 Set `FORM_ENDPOINT` at the top of `assets/site.js` to the address your form service gives you. While it is empty, forms open the visitor's email app with a message to admin@squirred.com.
+
+## Photos
+
+Photos load directly from [Pexels](https://www.pexels.com/license/), which allows free use without credit. The number in each address is the photo's ID: `https://www.pexels.com/photo/ID/` shows the original. To swap one, change the ID in both places in the address and update the `alt` text. Don't place a stock photo beside a testimonial as if it shows the reviewer.
+
+If photos are ever copied into this repo instead, remove Pexels from the privacy policy.
+
+## Privacy policy
+
+Update `privacy/index.html` when a form service, analytics or any other new service is added.
 
 ## Rules for this public repo
 

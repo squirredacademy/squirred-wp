@@ -34,9 +34,11 @@
 <section class="band">
   <div class="wrap">
     <div class="intro"><h1>Courses That Fit Every Student</h1><p class="lead">Every course is designed around your individual goals and learning needs.</p></div>
-    <article class="course" id="kids"><div><h3>English for Kids</h3><p>We teach young learners English through stories and interactive activities to build their confidence in speaking, listening, reading, and writing.</p></div><p class="bubble">“Once upon a time, there was a squirrel…”</p></article>
-    <article class="course" id="exams"><div><h3>Exam Preparation</h3><p>This course focuses on key skills, proven strategies, and real practice to help students succeed in tests like IELTS, TOEFL and local exams.</p></div><p class="bubble">“In my opinion, there are two main reasons.”</p></article>
-    <article class="course" id="real-life"><div><h3>Real-life English</h3><p>This course is designed to build practical communication skills students can apply immediately while travelling or in daily interactions.</p></div><p class="bubble">“Could we have a table by the window?”</p></article>
+    <div class="cards">
+      <article class="card" id="kids"><img src="https://images.pexels.com/photos/8055832/pexels-photo-8055832.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=800&amp;h=600" width="800" height="600" alt="A girl learning online with a tablet at home" loading="lazy"><p class="bubble">“Once upon a time, there was a squirrel…”</p><h2>English for Kids</h2><p>We teach young learners English through stories and interactive activities to build their confidence in speaking, listening, reading, and writing.</p><a href="#enquire">Enquire about English for Kids</a></article>
+      <article class="card" id="exams"><img src="https://images.pexels.com/photos/6929275/pexels-photo-6929275.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=800&amp;h=600" width="800" height="600" alt="A student writing notes in a notebook at a wooden desk" loading="lazy"><p class="bubble">“In my opinion, there are two main reasons.”</p><h2>Exam Preparation</h2><p>This course focuses on key skills, proven strategies, and real practice to help students succeed in tests like IELTS, TOEFL and local exams.</p><a href="#enquire">Enquire about Exam Preparation</a></article>
+      <article class="card" id="real-life"><img src="https://images.pexels.com/photos/5225313/pexels-photo-5225313.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=800&amp;h=600" width="800" height="600" alt="Two friends chatting over coffee at an outdoor café" loading="lazy"><p class="bubble">“Could we have a table by the window?”</p><h2>Real-life English</h2><p>This course is designed to build practical communication skills students can apply immediately while travelling or in daily interactions.</p><a href="#enquire">Enquire about Real-life English</a></article>
+    </div>
     <div class="after"><h3>You can also ask us about</h3><ul class="plain"><li>Business English</li><li>Pronunciation Coaching</li><li>English for Academic Purposes</li><li>Interview Preparation</li></ul></div>
   </div>
 </section>
@@ -54,17 +56,19 @@
   <div class="wrap split">
     <div class="intro"><h2>Begin your journey to fluent English</h2><p>Complete the form to get started with your chosen course.</p><p>For our current price list, <a href="mailto:admin@squirred.com?subject=Price%20list">email us</a>.</p></div>
     <form data-subject="Course enquiry" action="mailto:admin@squirred.com" method="post" enctype="text/plain">
-      <label class="half">Full name<input name="Full name" autocomplete="name" required></label>
-      <label class="half">Your age<input name="Age" type="number" min="7" max="120" required></label>
+      <p class="note">If the student is under 18, a parent or guardian should fill in this form.</p>
+      <label class="half">Student’s full name<input name="Student name" autocomplete="name" required></label>
+      <label class="half">Student’s age<input name="Student age" type="number" min="7" max="120" required></label>
       <label class="half">Email address<input name="Email" type="email" autocomplete="email" required></label>
       <label class="half">Phone number<input name="Phone" type="tel" autocomplete="tel" required></label>
       <label>Course type<select name="Course type" required><option value="">Choose a course</option><option>Real-life English</option><option>IELTS Preparation</option><option>Exam Preparation</option><option>English for Kids</option><option>Business English</option><option>Pronunciation Coaching</option><option>English for Academic Purposes</option><option>Interview Preparation</option></select></label>
       <fieldset><legend>Lesson type</legend><div class="opts"><label><input type="radio" name="Lesson type" value="One to One" required> One to One</label><label><input type="radio" name="Lesson type" value="Group Class" required> Group Class</label></div></fieldset>
-      <label>About you<span class="hint">Briefly explain your learning needs and requests.</span><textarea name="About you" required></textarea></label>
+      <label>About the student<span class="hint">Briefly explain their learning needs and requests.</span><textarea name="About the student" required></textarea></label>
       <fieldset data-need-one><legend>How would you like us to contact you?</legend><div class="opts"><label><input type="checkbox" name="Contact by" value="Email"> Email</label><label><input type="checkbox" name="Contact by" value="Phone"> Phone</label><label><input type="checkbox" name="Contact by" value="WhatsApp"> WhatsApp</label><label><input type="checkbox" name="Contact by" value="WeChat"> WeChat</label></div></fieldset>
       <label>Additional comments (optional)<textarea name="Comments" ></textarea></label>
       <label class="agree"><input type="checkbox" name="Consent" value="Yes" required> I consent to Squirred House storing the information I submit so they can respond to my enquiry.</label>
       <div class="trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <p class="hint">Our <a href="../privacy/">privacy policy</a> explains how we use your details.</p>
       <div><button class="btn">Send enquiry</button></div>
       <p class="status" role="status"></p>
     </form>
@@ -76,6 +80,7 @@
     <p>© 2026 Squirred House</p>
     <p><a href="mailto:admin@squirred.com">admin@squirred.com</a></p>
     <p><a href="https://www.instagram.com/squirredhouse/">Instagram</a></p>
+    <p><a href="../privacy/">Privacy policy</a></p>
   </div>
 </footer>
 <script src="../assets/site.js"></script>
