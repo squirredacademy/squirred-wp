@@ -27,6 +27,7 @@ document.querySelectorAll("form[data-subject]").forEach((form) => {
     const button = form.querySelector("button");
     button.disabled = true;
     data.append("_subject", subject);
+    data.append("_replyto", data.get("Email"));
     try {
       const reply = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!reply.ok) throw new Error(reply.status);
