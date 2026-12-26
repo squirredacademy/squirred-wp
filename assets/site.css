@@ -1,8 +1,8 @@
-/* Squirred House: colours come from the original WordPress theme. */
+/* Squirred House: blues come from the original WordPress theme, amber and cream from the logo. */
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-regular.woff) format("woff")}
 @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-medium.woff) format("woff")}
 @font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-bold.woff) format("woff")}
-:root{--night:#143B55;--teal:#13607E;--lamp:#FCB900;--glow:#FFE39A;--mist:#E9F1F5;--ink:#22313B;--line:#B9CDD7}
+:root{--night:#143B55;--teal:#13607E;--lamp:#F0AE3F;--glow:#F7E1C3;--mist:#E9F1F5;--ink:#22313B;--line:#B9CDD7}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
 body{margin:0;font:400 1.0625rem/1.65 Poppins,system-ui,sans-serif;color:var(--ink);background:#fff}
@@ -21,13 +21,13 @@ a{color:var(--teal);text-underline-offset:.2em}
 .intro{display:grid;gap:1rem;margin-bottom:clamp(2rem,4vw,3.25rem)}
 .skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.6rem 1rem;z-index:9}
 .btn{display:inline-block;font:500 1rem/1.2 Poppins,sans-serif;color:var(--night);background:var(--lamp);border:0;border-radius:.4rem;padding:1rem 1.5rem;text-decoration:none;cursor:pointer}
-.btn:hover{background:#ffcb3d}
+.btn:hover{background:#f7c266}
 .btn.dark{background:var(--night);color:#fff}.btn.dark:hover{background:var(--teal)}
 
 .top{background:var(--night)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 2rem;padding-block:1.1rem}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 2rem;padding-block:.7rem}
 .name{display:flex;align-items:center;gap:.65rem;font-weight:700;font-size:1.2rem;color:#fff;text-decoration:none;padding-block:.3rem}
-.name img{height:2.5rem;width:auto}
+.name img{width:4.5rem;height:4.5rem}
 .top ul{display:flex;flex-wrap:wrap;gap:0 1.6rem;list-style:none}
 .top li a{display:block;color:#fff;text-decoration:none;padding-block:.6rem;border-bottom:3px solid transparent}
 .top li a:hover{border-color:#6f9db3}.top li a[aria-current]{border-color:var(--lamp)}
