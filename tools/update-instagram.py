@@ -19,7 +19,7 @@ FOLDER = Path(__file__).resolve().parent.parent / "assets" / "instagram"
 
 def get(url, limit):
     host = urlparse(url).hostname or ""
-    if not url.startswith("https://") or not host.endswith((".behold.so", ".behold.pictures")):
+    if not url.startswith("https://") or not f".{host}".endswith((".behold.so", ".behold.pictures")):
         sys.exit(f"Unexpected address: {url}")
     request = urllib.request.Request(url, headers={"User-Agent": "website-feed-updater"})
     with urllib.request.urlopen(request, timeout=30) as reply:
@@ -37,13 +37,17 @@ def main():
     posts, pictures = [], {}
     for post in feed["posts"]:
         size = post["sizes"]["medium"]
-        name = re.sub(r"\D", "", post["id"]) + ".webp"
+        number = re.sub(r"\D", "", post["id"])
         if not post["permalink"].startswith("https://www.instagram.com/"):
             sys.exit(f"Unexpected post link: {post['permalink']}")
-        picture = FOLDER / name
-        body = picture.read_bytes() if picture.exists() else get(size["mediaUrl"], 3_000_000)
-        if body[:4] != b"RIFF" or body[8:12] != b"WEBP":
-            sys.exit(f"Not a WebP picture: {size['mediaUrl']}")
+        saved = next(FOLDER.glob(number + ".*"), None)
+        body = saved.read_bytes() if saved else get(size["mediaUrl"], 3_000_000)
+        if body[:4] == b"RIFF" and body[8:12] == b"WEBP":
+            name = number + ".webp"
+        elif body[:3] == b"\xff\xd8\xff":
+            name = number + ".jpg"
+        else:
+            sys.exit(f"Not a WebP or JPEG picture: {size['mediaUrl']}")
         pictures[name] = body
         caption = " ".join((post.get("prunedCaption") or post.get("caption") or "").split())
         posts.append({"link": post["permalink"], "picture": name, "width": size["width"], "height": size["height"],
@@ -53,8 +57,8 @@ def main():
     FOLDER.mkdir(exist_ok=True)
     for name, body in pictures.items():
         (FOLDER / name).write_bytes(body)
-    for old in FOLDER.glob("*.webp"):
-        if old.name not in pictures:
+    for old in FOLDER.iterdir():
+        if old.suffix in (".webp", ".jpg") and old.name not in pictures:
             old.unlink()
     (FOLDER / "posts.json").write_text(json.dumps(posts, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(f"Saved {len(posts)} posts.")
