@@ -43,3 +43,75 @@ pause?.addEventListener("click", () => {
   const paused = document.querySelector(".hero").classList.toggle("paused");
   pause.textContent = paused ? "Play motion" : "Pause motion";
 });
+
+// Visitor statistics. Paste the Google Analytics Measurement ID here, e.g. "G-ABC1234567".
+// While this is empty, there is no Analytics and no cookie banner.
+// Before adding it, describe Google Analytics and its cookies in the privacy policy.
+const ANALYTICS_ID = "";
+
+if (ANALYTICS_ID) {
+  const KEY = "analytics-choice";
+  const SIX_MONTHS = 180 * 24 * 60 * 60;
+  const privacyPage = document.currentScript.dataset.privacy;
+
+  const read = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      return saved && Date.now() - saved.time < SIX_MONTHS * 1000 ? saved.choice : null;
+    } catch { return null; }
+  };
+  const save = (choice) => {
+    try { localStorage.setItem(KEY, JSON.stringify({ choice, time: Date.now() })); } catch {}
+  };
+
+  let running = false;
+  const start = () => {
+    if (running) return;
+    running = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", ANALYTICS_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_expires: SIX_MONTHS,
+    });
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`;
+    document.head.append(tag);
+  };
+  const clearCookies = () => {
+    const parts = location.hostname.split(".");
+    const domains = ["", ...parts.map((_, i) => `; domain=.${parts.slice(i).join(".")}`)];
+    document.cookie.split("; ").map((c) => c.split("=")[0]).filter((n) => n.startsWith("_ga"))
+      .forEach((n) => domains.forEach((d) => { document.cookie = `${n}=; max-age=0; path=/${d}`; }));
+  };
+
+  const banner = document.createElement("section");
+  banner.className = "cookies";
+  banner.setAttribute("aria-label", "Cookie choice");
+  banner.innerHTML = `<p>Can we use Google Analytics cookies to count visits and improve this site? <a href="${privacyPage}">Privacy policy</a></p>
+    <div><button class="btn light" type="button" value="yes">Accept</button><button class="btn light" type="button" value="no">Reject</button></div>`;
+  banner.addEventListener("click", (event) => {
+    const choice = event.target.value;
+    if (!choice) return;
+    save(choice);
+    banner.remove();
+    if (choice === "yes") return start();
+    clearCookies();
+    if (running) location.reload();
+  });
+
+  const item = document.createElement("li");
+  item.innerHTML = '<button class="linkish" type="button">Cookie settings</button>';
+  item.firstChild.addEventListener("click", () => {
+    document.body.append(banner);
+    banner.querySelector("button").focus();
+  });
+  document.querySelector(".foot ul").append(item);
+
+  const choice = read();
+  if (choice === "yes") start();
+  else if (!choice) document.body.append(banner);
+}

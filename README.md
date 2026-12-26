@@ -22,6 +22,10 @@ The footer shows the registered company name, number and office. UK company webs
 
 All forms send to one [Formspree](https://formspree.io) form, set in each form's `action`. Formspree emails the messages to the company inbox. To change it, replace the address on the home, Courses, Contact and Student feedback pages. If you change provider, update the privacy policy too.
 
+## Visitor statistics
+
+Set `ANALYTICS_ID` in `assets/site.js` to turn on Google Analytics and the cookie banner together. Analytics loads only after a visitor accepts. Update the privacy policy at the same time.
+
 ## Photos
 
 Photos load directly from [Pexels](https://www.pexels.com/license/), which allows free use without credit. The number in each address is the photo's ID: `https://www.pexels.com/photo/ID/` shows the original. To swap one, change the ID in both places in the address and update the `alt` text. Don't place a stock photo beside a testimonial as if it shows the reviewer.
