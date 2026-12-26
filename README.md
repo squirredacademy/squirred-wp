@@ -14,6 +14,10 @@ The website for [squirred.com](https://squirred.com): plain HTML and CSS, with n
 
 Colours, type and layout are in `assets/site.css`. The header and footer are repeated in each page, so change them in all seven files.
 
+`assets/motif.svg` and `assets/motif-dark.svg` are the icon patterns behind the light and maroon sections.
+
+The footer shows the registered company name, number and office. UK company websites must show these, so keep them.
+
 ## Forms
 
 Set `FORM_ENDPOINT` at the top of `assets/site.js` to the address your form service gives you. While it is empty, forms open the visitor's email app with a message to admin@squirred.com.

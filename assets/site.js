@@ -40,8 +40,15 @@ document.querySelectorAll("form[data-subject]").forEach((form) => {
   });
 });
 
+// "Enquire" links choose that course in the enquiry form.
+document.querySelectorAll("[data-course]").forEach((link) => {
+  link.addEventListener("click", () => {
+    document.querySelector('[name="Course type"]').value = link.dataset.course;
+  });
+});
+
 const pause = document.querySelector(".pause");
 pause?.addEventListener("click", () => {
-  const paused = document.querySelector(".gallery").classList.toggle("paused");
-  pause.textContent = paused ? "Play photos" : "Pause photos";
+  const paused = document.querySelector(".hero").classList.toggle("paused");
+  pause.textContent = paused ? "Play motion" : "Pause motion";
 });
