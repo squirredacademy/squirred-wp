@@ -44,10 +44,10 @@ pause?.addEventListener("click", () => {
   pause.textContent = paused ? "Play motion" : "Pause motion";
 });
 
-// Visitor statistics. Paste the Google Analytics Measurement ID here, e.g. "G-ABC1234567".
-// While this is empty, there is no Analytics and no cookie banner.
-// Before adding it, describe Google Analytics and its cookies in the privacy policy.
-const ANALYTICS_ID = "";
+// Visitor statistics: the Google Analytics Measurement ID.
+// Analytics loads only after a visitor accepts. Empty this to remove Analytics and the banner,
+// and update the privacy policy to match.
+const ANALYTICS_ID = "G-ZSYK592QXR";
 
 if (ANALYTICS_ID) {
   const KEY = "analytics-choice";

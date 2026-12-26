@@ -24,7 +24,7 @@ All forms send to one [Formspree](https://formspree.io) form, set in each form's
 
 ## Visitor statistics
 
-Set `ANALYTICS_ID` in `assets/site.js` to turn on Google Analytics and the cookie banner together. Analytics loads only after a visitor accepts. Update the privacy policy at the same time.
+Google Analytics uses `ANALYTICS_ID` in `assets/site.js` and loads only after a visitor accepts the cookie banner. Empty the ID to remove both. The privacy policy describes this, so change them together.
 
 ## Photos
 
