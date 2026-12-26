@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-FEED_ID = ""  # The last part of the feed address: https://feeds.behold.so/FEED_ID
+FEED_ID = "13Wwdib9RKch9CwZMqZg"  # The last part of the feed address: https://feeds.behold.so/FEED_ID
 
 FOLDER = Path(__file__).resolve().parent.parent / "assets" / "instagram"
 
