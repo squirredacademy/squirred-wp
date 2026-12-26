@@ -13,6 +13,7 @@ const TEXT = {
     accept: "Accept",
     reject: "Reject",
     cookieSettings: "Cookie settings",
+    instagramPost: "Instagram post",
   },
   zh: {
     chooseOne: "请至少选择一项。",
@@ -24,6 +25,7 @@ const TEXT = {
     accept: "接受",
     reject: "拒绝",
     cookieSettings: "Cookie 设置",
+    instagramPost: "Instagram 帖子",
   },
   ar: {
     chooseOne: "اختر خيارًا واحدًا على الأقل.",
@@ -35,6 +37,7 @@ const TEXT = {
     accept: "موافقة",
     reject: "رفض",
     cookieSettings: "إعدادات ملفات تعريف الارتباط",
+    instagramPost: "منشور على Instagram",
   },
 }[document.documentElement.lang.slice(0, 2)];
 
@@ -74,6 +77,34 @@ document.querySelectorAll("[data-course]").forEach((link) => {
     document.querySelector('[name="Course type"]').value = link.dataset.course;
   });
 });
+
+// Instagram posts on the home page. tools/update-instagram.py saves them once a day.
+// The section stays hidden if there are none.
+const instagram = document.querySelector("#instagram");
+if (instagram) {
+  const folder = new URL("instagram/", document.currentScript.src);
+  fetch(new URL("posts.json", folder)).then((reply) => reply.json()).then((posts) => {
+    for (const post of posts) {
+      const link = document.createElement("a");
+      link.href = post.link;
+      const picture = new Image(post.width, post.height);
+      picture.loading = "lazy";
+      picture.alt = post.alt || (post.caption ? "" : TEXT.instagramPost);
+      picture.src = new URL(post.picture, folder);
+      link.append(picture);
+      if (post.caption) {
+        const caption = document.createElement("p");
+        caption.dir = "auto";
+        caption.textContent = post.caption;
+        link.append(caption);
+      }
+      const item = document.createElement("li");
+      item.append(link);
+      instagram.querySelector("ul").append(item);
+    }
+    instagram.hidden = !posts.length;
+  }).catch(() => {});
+}
 
 // Visitor statistics: the Google Analytics Measurement ID.
 // Analytics loads only after a visitor accepts. Empty this to remove Analytics and the banner,

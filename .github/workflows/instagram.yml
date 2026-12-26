@@ -1,0 +1,29 @@
+name: Update Instagram posts
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: instagram
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 tools/update-instagram.py
+      - name: Publish any new posts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A assets/instagram
+          if git diff --cached --quiet; then echo "No new posts."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Instagram posts"
+          git push
+          # A push made by a workflow doesn't rebuild the site, so ask for it.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

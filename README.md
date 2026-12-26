@@ -38,6 +38,14 @@ All forms send to one [Formspree](https://formspree.io) form, set in each form's
 
 Google Analytics uses `ANALYTICS_ID` in `assets/site.js` and loads only after a visitor accepts the cookie banner. Empty the ID to remove both. The privacy policy describes this, so change them together.
 
+## Instagram posts
+
+The home page shows the latest posts from @squirredhouse. Every morning, `.github/workflows/instagram.yml` runs `tools/update-instagram.py`, which copies them from a free [Behold](https://behold.so) JSON feed into `assets/instagram/`. Visitors get the pictures from this site, so there are no extra cookies and no Behold view limit to worry about.
+
+- `FEED_ID` in `tools/update-instagram.py` says which feed to use.
+- To update straight away, open **Actions → Update Instagram posts → Run workflow**.
+- GitHub pauses daily runs after 60 days with no changes to the repo. Turn them back on in the same place.
+
 ## Photos
 
 Photos load directly from [Pexels](https://www.pexels.com/license/), which allows free use without credit. The number in each address is the photo's ID: `https://www.pexels.com/photo/ID/` shows the original. To swap one, change the ID in both places in the address and update the `alt` text. Don't place a stock photo beside a testimonial as if it shows the reviewer.
