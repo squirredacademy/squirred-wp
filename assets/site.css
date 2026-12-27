@@ -78,7 +78,11 @@ a{color:var(--red);text-underline-offset:.2em}
 .half>img{width:100%;height:100%;min-height:100%;object-fit:cover;background:var(--cream)}
 .half>div{display:grid;gap:1.6rem;align-content:center;padding:clamp(2.75rem,6vw,5rem) clamp(1.25rem,5vw,5rem)}
 .half h2,.half p{max-width:34rem}
-.flip>img{order:2}
+/* The words lead, with a smaller photo beside them */
+.words{grid-template-columns:1.5fr 1fr;min-height:38.9rem}
+.words>img{order:2;place-self:center end;width:min(100% - 2rem,24rem);margin-inline-end:max(1.25rem,(100vw - 72rem)/2);height:auto;min-height:0;aspect-ratio:11/10;border-radius:.6rem}
+.words h2,.words p{max-width:38rem}
+.words>div{padding-inline-start:max(1.25rem,(100vw - 72rem)/2)}
 .point{display:flex;gap:1.1rem;max-width:36rem}.point h3{margin-bottom:.25rem}
 
 .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
@@ -186,11 +190,10 @@ html{scroll-padding-top:4.5rem}
 .hero .wrap{gap:0;min-height:0}.gallery::after{background:rgb(79 11 14/.8)}.say{padding-block:2.5rem .5rem}
 .voices{height:22rem}.voices blockquote{font-size:1.08rem}
 @keyframes drift{from{transform:translateY(calc(-33.333% + 6rem))}to{transform:translateY(calc(-66.667% + 6rem))}}
-.half>img{height:17rem;min-height:0;order:0}.banner .wrap{min-height:15rem}.banner::after{background:rgb(79 11 14/.72)}}
+.half>img{height:17rem;min-height:0;order:0}.words{min-height:0}.words>img{order:2;width:min(100% - 2.5rem,16rem);height:auto;place-self:start;margin:0 1.25rem 2.75rem}.words>div{padding:2.75rem 1.25rem 2rem}.banner .wrap{min-height:15rem}.banner::after{background:rgb(79 11 14/.72)}}
 @media(max-width:560px){
 .top{top:-7.45rem}.top .langs{width:100%;height:3.05rem}.top ul{gap:0 1.05rem}[dir=rtl] .top nav ul{gap:0 .8rem}[dir=rtl] .top nav a{font-size:.88rem}.top li a{font-size:.97rem}
 .tile{min-height:16rem}.row4{gap:.75rem}.row4 .tile span{padding:3.5rem .9rem .9rem;font-size:.9rem;line-height:1.4}.tile b{font-size:1.08rem}
-.row4.long{grid-template-columns:1fr}.long .tile{min-height:17rem}
 .also{grid-template-columns:1fr}
 .s4,.s5,.s6{grid-column:1/-1}.s4:has(+.s2){grid-column:span 8}.s2{grid-column:span 4}.s3{grid-column:1/-1}
 .send{grid-template-columns:1fr}.send .btn{grid-area:auto;margin-top:.6rem}}
