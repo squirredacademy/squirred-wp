@@ -108,12 +108,6 @@ a{color:var(--red);text-underline-offset:.2em}
 .faq .icon{grid-row:span 2}.faq dt{font-weight:700;font-size:1.15rem;line-height:1.35;color:var(--maroon)}
 .next{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
 
-/* The note that under-18s can't join yet: a star on the title, and small print below the card */
-.footnote,.fine{font-size:.85rem;line-height:1.5}
-.footnote{grid-column:-2/-1;margin-top:-.4rem;color:var(--maroon)}
-.footnote::before,.star:not(:has(bdi))::after,.star bdi::after{content:"*"}
-.footnote::before{margin-inline-end:.2em}
-
 /* Instagram posts: a row that scrolls sideways */
 .strip{list-style:none;display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.4rem .4rem 1rem;margin:-.4rem;scrollbar-color:var(--red) transparent}
 .strip li{flex:0 0 min(15.5rem,78%);scroll-snap-align:start;scroll-margin-inline:.4rem}
@@ -143,6 +137,7 @@ textarea{resize:vertical}
 fieldset{border:0;margin:0;padding:0}
 .opts{display:flex;flex-wrap:wrap;gap:0 1.2rem;margin-top:.45rem}
 .opts label,.agree{display:flex;gap:.5rem;align-items:flex-start;font-weight:400;padding-block:.25rem;color:var(--ink)}
+.agree[hidden]{display:none}
 input[type=radio],input[type=checkbox]{width:1.15rem;height:1.15rem;min-height:0;margin:.2rem 0 0;accent-color:var(--maroon);flex:none}
 .send{display:grid;grid-template-columns:1fr auto;gap:.2rem 2rem;align-items:center}
 .send .btn{grid-column:2;grid-row:1/span 2}
@@ -177,7 +172,6 @@ html:lang(ar) :is(body,.btn){font-family:Poppins,"Plex Arabic",system-ui,sans-se
 [dir=rtl] input:is([type=email],[type=tel]){direction:ltr;text-align:right}
 
 @media(max-width:1000px){
-.row4 .footnote{grid-column:1/-1}
 html{scroll-padding-top:4.5rem}
 .top{top:-4.35rem}
 .top .wrap{padding-block:.6rem .25rem;gap:0 1rem}

@@ -71,12 +71,27 @@ document.querySelectorAll("form.web").forEach((form) => {
   });
 });
 
-// "Enquire" links choose that course in the enquiry form.
-document.querySelectorAll("[data-course]").forEach((link) => {
-  link.addEventListener("click", () => {
-    document.querySelector('[name="Course type"]').value = link.dataset.course;
+const course = document.querySelector('[name="Course type"]');
+if (course) {
+  // English for Kids needs parental consent, so that tick box appears and must be ticked.
+  const consent = document.querySelector("[data-kids]");
+  const checkCourse = () => {
+    const forKids = course.value === "English for Kids";
+    consent.hidden = !forKids;
+    consent.querySelector("input").disabled = !forKids;
+  };
+  course.addEventListener("change", checkCourse);
+  course.form.addEventListener("reset", () => setTimeout(checkCourse));
+  window.addEventListener("pageshow", checkCourse);
+
+  // "Enquire" links choose that course in the enquiry form.
+  document.querySelectorAll("[data-course]").forEach((link) => {
+    link.addEventListener("click", () => {
+      course.value = link.dataset.course;
+      checkCourse();
+    });
   });
-});
+}
 
 // Instagram posts on the home page. tools/update-instagram.py saves them once a day.
 // The section stays hidden if there are none.
