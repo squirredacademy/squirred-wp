@@ -14,6 +14,8 @@ The website for [squirred.com](https://squirred.com): plain HTML and CSS. The En
 
 Colours, type and layout are in `assets/site.css`. The header and footer are repeated in each page, so change them in all seven files.
 
+After changing `assets/site.css` or `assets/site.js`, run `python3 tools/build-languages.py`. It updates the `?v=` mark on every page, so visitors get the new version straight away.
+
 ## Languages
 
 `zh/` (Simplified Chinese) and `ar/` (Arabic, right to left) are generated, so don't edit them by hand. After any change to an English page:

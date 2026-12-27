@@ -8,6 +8,7 @@ has no translation, the script lists it and changes nothing.
 In the JSON files, <1>...</1> marks the first link or bold part of a sentence,
 <2>...</2> the second, and so on. They can move, but each must stay in.
 """
+import hashlib
 import html
 import json
 import re
@@ -48,6 +49,14 @@ def alternates(page):
              for code, (tag, *_) in LANGS.items()]
     links.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{page}">')
     return "<!-- languages -->" + "".join(links) + "<!-- /languages -->"
+
+
+def refresh_assets(text):
+    """Mark the CSS and JS links with their contents, so browsers never mix new pages with old styles."""
+    def link(match):
+        mark = hashlib.sha256((ROOT / "assets" / match[1]).read_bytes()).hexdigest()[:8]
+        return f"assets/{match[1]}?v={mark}"
+    return re.sub(r"assets/(site\.(?:css|js))(?:\?v=\w+)?", link, text)
 
 
 def set_language_links(text, lang, page, label):
@@ -179,7 +188,7 @@ def main():
     files, failed = {}, False
     for page in PAGES:
         path = ROOT / page / "index.html"
-        files[path] = set_language_links(path.read_text("utf-8"), "en", page, "Language")
+        files[path] = refresh_assets(set_language_links(path.read_text("utf-8"), "en", page, "Language"))
     english = {page: files[ROOT / page / "index.html"] for page in PAGES}
     for lang in ("zh", "ar"):
         translator = Translator(lang)
