@@ -73,22 +73,30 @@ document.querySelectorAll("form.web").forEach((form) => {
 
 const course = document.querySelector('[name="Course type"]');
 if (course) {
-  // English for Kids needs parental consent, so that tick box appears and must be ticked.
-  const consent = document.querySelector("[data-kids]");
-  const checkCourse = () => {
+  // Under-18s and English for Kids need parental consent, so that tick box appears and must be ticked.
+  // Adults can't choose English for Kids.
+  const age = document.querySelector('[name="Student age"]');
+  const consent = document.querySelector("[data-parent]");
+  const wrong = document.querySelector(".wrong");
+  const checkStudent = () => {
     const forKids = course.value === "English for Kids";
-    consent.hidden = !forKids;
-    consent.querySelector("input").disabled = !forKids;
+    const adult = Number(age.value) >= 18;
+    const needsParent = !adult && (forKids || age.value !== "");
+    consent.hidden = !needsParent;
+    consent.querySelector("input").disabled = !needsParent;
+    wrong.hidden = !(adult && forKids);
+    course.setCustomValidity(wrong.hidden ? "" : wrong.textContent);
   };
-  course.addEventListener("change", checkCourse);
-  course.form.addEventListener("reset", () => setTimeout(checkCourse));
-  window.addEventListener("pageshow", checkCourse);
+  course.addEventListener("change", checkStudent);
+  age.addEventListener("change", checkStudent);
+  course.form.addEventListener("reset", () => setTimeout(checkStudent));
+  window.addEventListener("pageshow", checkStudent);
 
   // "Enquire" links choose that course in the enquiry form.
   document.querySelectorAll("[data-course]").forEach((link) => {
     link.addEventListener("click", () => {
       course.value = link.dataset.course;
-      checkCourse();
+      checkStudent();
     });
   });
 }

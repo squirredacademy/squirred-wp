@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#F7E1C3">
   <link rel="icon" href="../../assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/logo-small.png">
-  <link rel="stylesheet" href="../../assets/site.css?v=b2108051">
+  <link rel="stylesheet" href="../../assets/site.css?v=2ecc2fad">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
@@ -59,17 +59,18 @@
       <div class="formhead"><h2>开启您的流利英语之旅</h2><p>如果学员未满 18 岁，应由家长或监护人填写此表格。如需最新价目表，请<a href="mailto:admin@squirred.com?subject=Price%20list">给我们发邮件</a>。</p></div>
     <form class="web" action="https://formspree.io/f/xkjbkqbd" method="post">
       <input type="hidden" name="_subject" value="Course enquiry from squirred.com (Chinese page)">
-      <label class="s4">学员全名<input name="Student name" autocomplete="name" required></label>
+      <label class="s5">学员全名<input name="Student name" autocomplete="name" required></label>
       <label class="s2">年龄<input name="Student age" type="number" min="7" max="120" required></label>
-      <label class="s3">电子邮箱<input name="Email" type="email" autocomplete="email" required></label>
-      <label class="s3">电话号码<input name="Phone" type="tel" autocomplete="tel" required></label>
-      <label class="s3">课程类型<select name="Course type" required><option value="">请选择课程</option><option value="Real-life English">Real-life English – 实用生活英语</option><option value="Business English">Business English – 商务英语</option><option value="IELTS Preparation">IELTS Preparation – 雅思备考</option><option value="Exam Preparation">Exam Preparation – 考试备考</option><option value="Interview Preparation">Interview Preparation – 面试准备</option><option value="English for Academic Purposes">English for Academic Purposes – 学术英语</option><option value="Pronunciation Coaching">Pronunciation Coaching – 发音训练</option><option value="English for Kids">English for Kids – 少儿英语</option></select></label>
-      <fieldset class="s4"><legend>授课形式</legend><div class="opts"><label><input type="radio" name="Lesson type" value="One to One" required> 一对一</label><label><input type="radio" name="Lesson type" value="Group Class" required> 小组课</label></div></fieldset>
-      <fieldset class="s5" data-need-one><legend>您希望我们如何联系您？</legend><div class="opts"><label><input type="checkbox" name="Contact by" value="Email"> 电子邮件</label><label><input type="checkbox" name="Contact by" value="Phone"> 电话</label><label><input type="checkbox" name="Contact by" value="WhatsApp"> WhatsApp</label><label><input type="checkbox" name="Contact by" value="WeChat"> WeChat</label></div></fieldset>
+      <label class="s5">学员居住的国家/地区<input name="Country" required></label>
+      <label class="s4">电子邮箱<input name="Email" type="email" autocomplete="email" required></label>
+      <label class="s4">电话号码<input name="Phone" type="tel" autocomplete="tel" required></label>
+      <label class="s4">课程类型<select name="Course type" required><option value="">请选择课程</option><option value="Real-life English">Real-life English – 实用生活英语</option><option value="Business English">Business English – 商务英语</option><option value="IELTS Preparation">IELTS Preparation – 雅思备考</option><option value="Exam Preparation">Exam Preparation – 考试备考</option><option value="Interview Preparation">Interview Preparation – 面试准备</option><option value="English for Academic Purposes">English for Academic Purposes – 学术英语</option><option value="Pronunciation Coaching">Pronunciation Coaching – 发音训练</option><option value="English for Kids">English for Kids – 少儿英语</option></select><span class="wrong" role="alert" hidden>English for Kids（少儿英语）仅面向 18 岁以下的学员。请选择其他课程。</span></label>
+      <fieldset class="s6"><legend>授课形式</legend><div class="opts"><label><input type="radio" name="Lesson type" value="One to One" required> 一对一</label><label><input type="radio" name="Lesson type" value="Group Class" required> 小组课</label></div></fieldset>
+      <fieldset class="s6" data-need-one><legend>您希望我们如何联系您？</legend><div class="opts"><label><input type="checkbox" name="Contact by" value="Email"> 电子邮件</label><label><input type="checkbox" name="Contact by" value="Phone"> 电话</label><label><input type="checkbox" name="Contact by" value="WhatsApp"> WhatsApp</label><label><input type="checkbox" name="Contact by" value="WeChat"> WeChat</label></div></fieldset>
       <label class="s6">学习需求和要求<textarea name="Learning needs" rows="3" required></textarea></label>
       <label class="s6">其他说明（选填）<textarea name="Comments" rows="3"></textarea></label>
       <div class="trap" aria-hidden="true"><label>请将此处留空 <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-      <label class="agree" data-kids hidden><input type="checkbox" name="Parental consent" value="Yes" disabled required> 我是该学员的家长或法定监护人。我同意提交此次咨询，并同意 Squirred House 保存该学员的信息以便回复。</label>
+      <label class="agree" data-parent hidden><input type="checkbox" name="Parental consent" value="Yes" disabled required> 我是该学员的家长或法定监护人。我同意提交此次咨询，并同意 Squirred House 保存该学员的信息以便回复。</label>
       <div class="send"><label class="agree"><input type="checkbox" name="Consent" value="Yes" required> 我同意 Squirred House 保存我的信息，以便回复此次咨询。</label><p class="hint">我们的<a href="../privacy/">隐私政策</a>说明了我们如何使用您的信息。</p><button class="btn">提交咨询</button></div>
       <p class="status" role="status"></p>
     </form>
@@ -96,6 +97,6 @@
     <p>© 2026 Squirred House Ltd。在英格兰和威尔士注册，公司编号 16726238。<br>注册办公地址：20 Wenlock Road, London, England, N1 7GU。</p>
   </div>
 </footer>
-<script src="../../assets/site.js?v=ae2565a5" data-privacy="../privacy/"></script>
+<script src="../../assets/site.js?v=ee47b4df" data-privacy="../privacy/"></script>
 </body>
 </html>
