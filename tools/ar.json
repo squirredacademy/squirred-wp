@@ -98,7 +98,6 @@
   "Know which course you want?": "هل تعرف الدورة التي تريدها؟",
   "Language": "اللغة",
   "Learn more about us": "اعرف المزيد عنا",
-  "Learning needs and requests": "الاحتياجات التعليمية والطلبات",
   "Leave this empty": "اترك هذا الحقل فارغًا",
   "Lesson type": "نوع الدرس",
   "Main": "القائمة الرئيسية",
@@ -213,6 +212,8 @@
   "We collect the student’s name, age and country, your email address and phone number, the course and lesson type, what you tell us about learning needs, and how you’d like to be contacted. We use this to reply and to suggest suitable lessons. We rely on your consent, which you give by ticking the box on the form. If the student is under 18, or the course is English for Kids, a parent or guardian must also tick the parental consent box.": "نجمع اسم الطالب وعمره وبلد إقامته، وعنوان بريدك الإلكتروني ورقم هاتفك، ونوع الدورة والدرس، وما تخبرنا به عن الاحتياجات التعليمية، والطريقة التي تفضلها للتواصل. ونستخدم ذلك للرد عليك واقتراح الدروس المناسبة. ونعتمد في ذلك على موافقتك التي تمنحها بتحديد المربع في النموذج. وإذا كان عمر الطالب أقل من 18 عامًا، أو كانت الدورة هي English for Kids (الإنجليزية للأطفال)، فيجب أيضًا على أحد الوالدين أو ولي الأمر تحديد مربع الموافقة الأبوية.",
   "We teach children as well as adults. If a student is under 18, a parent or guardian must fill in our forms for them. In the enquiry form, they must also confirm their parental consent by ticking the parental consent box. This applies to every enquiry about our English for Kids course, which is only for students under 18.": "نعلّم الأطفال والكبار على حد سواء. وإذا كان عمر الطالب أقل من 18 عامًا، فيجب أن يملأ أحد الوالدين أو ولي الأمر نماذجنا نيابةً عنه، وأن يؤكد موافقته الأبوية بتحديد مربع الموافقة الأبوية في نموذج الاستفسار. وينطبق ذلك على كل استفسار عن دورة English for Kids (الإنجليزية للأطفال)، المخصصة فقط للطلاب دون سن 18 عامًا.",
   "Country where the student lives": "البلد الذي يقيم فيه الطالب",
-  "English for Kids is for students under 18. Please choose another course.": "دورة English for Kids (الإنجليزية للأطفال) مخصصة للطلاب دون سن 18 عامًا. يُرجى اختيار دورة أخرى."
+  "English for Kids is for students under 18. Please choose another course.": "دورة English for Kids (الإنجليزية للأطفال) مخصصة للطلاب دون سن 18 عامًا. يُرجى اختيار دورة أخرى.",
+  "Choose a country": "اختر البلد",
+  "Learning needs and requests (optional)": "الاحتياجات التعليمية والطلبات (اختياري)"
  }
 }

@@ -51,6 +51,14 @@ def alternates(page):
     return "<!-- languages -->" + "".join(links) + "<!-- /languages -->"
 
 
+def set_countries(text, lang):
+    """Fill the country menu from countries.json. Answers are sent in English from every language."""
+    countries = json.loads((ROOT / "tools" / "countries.json").read_text("utf-8"))[lang]
+    options = "".join(f'<option value="{html.escape(value)}">{html.escape(name)}</option>' for value, name in countries)
+    return re.sub(r"<!-- countries -->.*?<!-- /countries -->",
+                  lambda _: f"<!-- countries -->{options}<!-- /countries -->", text, flags=re.S)
+
+
 def refresh_assets(text):
     """Mark the CSS and JS links with their contents, so browsers never mix new pages with old styles."""
     def link(match):
@@ -164,7 +172,8 @@ class Translator:
                 out.extend(run)
             run.clear()
 
-        # The language menu and head links are rebuilt afterwards, so hide them here.
+        # The language menu, head links and countries are rebuilt afterwards, so hide them here.
+        text = re.sub(r"<!-- countries -->.*?<!-- /countries -->", "<!-- countries --><!-- /countries -->", text, flags=re.S)
         text = re.sub(r'<ul class="langs".*?</ul>', '<ul class="langs"></ul>', text, flags=re.S)
         text = re.sub(r"<option>([^<]+)</option>", r'<option value="\1">\1</option>', text)
         for token in TOKEN.findall(text):
@@ -181,14 +190,14 @@ class Translator:
         text = re.sub(r'(href|src)="((?:\.\./)*)assets/', r'\1="../\2assets/', text)
         text = text.replace(f'rel="canonical" href="{SITE}', f'rel="canonical" href="{SITE}{self.lang}/')
         text = re.sub(r'(name="_subject" value="[^"]*)"', rf'\1 ({name} page)"', text)
-        return set_language_links(text, self.lang, page, self.plain("Language"))
+        return set_countries(set_language_links(text, self.lang, page, self.plain("Language")), self.lang)
 
 
 def main():
     files, failed = {}, False
     for page in PAGES:
         path = ROOT / page / "index.html"
-        files[path] = refresh_assets(set_language_links(path.read_text("utf-8"), "en", page, "Language"))
+        files[path] = refresh_assets(set_countries(set_language_links(path.read_text("utf-8"), "en", page, "Language"), "en"))
     english = {page: files[ROOT / page / "index.html"] for page in PAGES}
     for lang in ("zh", "ar"):
         translator = Translator(lang)

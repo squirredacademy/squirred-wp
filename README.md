@@ -24,7 +24,7 @@ After changing `assets/site.css` or `assets/site.js`, run `python3 tools/build-l
 2. Add those to `tools/zh.json` and `tools/ar.json`, then run it again.
 3. Commit the English, Chinese and Arabic pages together.
 
-Course titles stay in English with the translation beside them. They are under `courses` in the same two files. Form answers such as the course name are sent in English from every language, and the email subject says which language page was used. Short messages shown by `assets/site.js` are translated at the top of that file.
+Course titles stay in English with the translation beside them. They are under `courses` in the same two files. Form answers such as the course name are sent in English from every language, and the email subject says which language page was used. The country menu comes from `tools/countries.json`, which holds the English name sent in the form and the name shown in each language. Short messages shown by `assets/site.js` are translated at the top of that file.
 
 The Arabic font is IBM Plex Sans Arabic, free under the licence in `assets/fonts/`.
 
