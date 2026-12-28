@@ -92,6 +92,11 @@ if (course) {
   course.form.addEventListener("reset", () => setTimeout(checkStudent));
   window.addEventListener("pageshow", checkStudent);
 
+  // Lessons can't start in the past.
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  document.querySelector('[name="Start date"]').min = today.toISOString().slice(0, 10);
+
   // "Enquire" links choose that course in the enquiry form.
   document.querySelectorAll("[data-course]").forEach((link) => {
     link.addEventListener("click", () => {
