@@ -43,18 +43,24 @@ const TEXT = {
 
 document.querySelectorAll("form.web").forEach((form) => {
   const status = form.querySelector(".status");
-  const checks = [...form.querySelectorAll("[data-need-one] input")];
-  const checkOne = () => checks[0]?.setCustomValidity(
-    checks.some((c) => c.checked) ? "" : TEXT.chooseOne);
-  checks.forEach((c) => c.addEventListener("change", checkOne));
-  checkOne();
+  // Groups of tick boxes where at least one must be ticked.
+  const groups = [...form.querySelectorAll("[data-need-one]")].map((group) => [...group.querySelectorAll("input")]);
+  const checkGroups = () => groups.forEach((boxes) => boxes[0].setCustomValidity(
+    boxes.some((c) => c.checked) ? "" : TEXT.chooseOne));
+  form.addEventListener("change", checkGroups);
+  checkGroups();
+
+  // Start dates can't be in the past.
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  form.querySelectorAll("[type=date]").forEach((d) => { d.min = today.toISOString().slice(0, 10); });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(form);
     if (data.get("_gotcha")) return;
     // Send several ticked boxes as one answer.
-    for (const name of new Set(checks.map((c) => c.name))) data.set(name, data.getAll(name).join(", "));
+    for (const [{ name }] of groups) data.set(name, data.getAll(name).join(", "));
     data.set("_replyto", data.get("Email"));
     const button = form.querySelector("button");
     button.disabled = true;
@@ -62,7 +68,7 @@ document.querySelectorAll("form.web").forEach((form) => {
       const reply = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!reply.ok) throw new Error(reply.status);
       form.reset();
-      checkOne();
+      checkGroups();
       status.textContent = TEXT.sent;
     } catch {
       status.textContent = TEXT.failed;
@@ -91,11 +97,6 @@ if (course) {
   age.addEventListener("change", checkStudent);
   course.form.addEventListener("reset", () => setTimeout(checkStudent));
   window.addEventListener("pageshow", checkStudent);
-
-  // Lessons can't start in the past.
-  const today = new Date();
-  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-  document.querySelector('[name="Start date"]').min = today.toISOString().slice(0, 10);
 
   // "Enquire" links choose that course in the enquiry form.
   document.querySelectorAll("[data-course]").forEach((link) => {

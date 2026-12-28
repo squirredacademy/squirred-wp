@@ -158,6 +158,7 @@ fieldset{border:0;margin:0;padding:0}
 input[type=radio],input[type=checkbox]{width:1.15rem;height:1.15rem;min-height:0;margin:.2rem 0 0;accent-color:var(--maroon);flex:none}
 .send{display:grid;grid-template-columns:1fr auto;gap:.2rem 2rem;align-items:center}
 .send .btn{grid-column:2;grid-row:1/span 2}
+label .hint{display:block;font-weight:400}form>.hint{max-width:none}
 .hint{font-size:.92rem;color:#66504a}.note{font-weight:500;color:var(--maroon);max-width:none}
 .status{font-weight:500;color:var(--maroon);max-width:none}.status:empty{display:none}
 .prose{max-width:52rem;margin-inline:auto}
@@ -186,7 +187,7 @@ html:lang(ar) :is(body,.btn){font-family:Poppins,"Plex Arabic",system-ui,sans-se
 [dir=rtl] body{line-height:1.75}
 [dir=rtl] .tile bdi{text-align:right}
 [dir=rtl] .banner::after{transform:scaleX(-1)}
-[dir=rtl] input:is([type=email],[type=tel]){direction:ltr;text-align:right}
+[dir=rtl] input:is([type=email],[type=tel],[type=url]){direction:ltr;text-align:right}
 
 @media(max-width:1000px){
 html{scroll-padding-top:4.5rem}

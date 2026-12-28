@@ -36,6 +36,8 @@ The footer shows the registered company name, number and office. UK company webs
 
 All forms send to one [Formspree](https://formspree.io) form, set in each form's `action`. Formspree emails the messages to the company inbox. To change it, replace the address on the Courses, Contact and Student feedback pages. If you change provider, update the privacy policy too.
 
+The teacher application form on the Contact page (`contact/#teach`) asks for links to a CV and video, because Formspree only accepts file uploads on its paid plans, up to 25 MB a file.
+
 ## Visitor statistics
 
 Google Analytics uses `ANALYTICS_ID` in `assets/site.js` and loads only after a visitor accepts the cookie banner. Empty the ID to remove both. The privacy policy describes this, so change them together.

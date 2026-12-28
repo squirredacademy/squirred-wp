@@ -25,7 +25,7 @@ LANGS = {  # folder: (language code, direction, name in the menu, name in form e
 }
 # Kept as they are in every language.
 KEEP = {"Squirred House", "Instagram", "admin@squirred.com", "@squirredhouse", "Instagram: @squirredhouse",
-        "WhatsApp", "WeChat", "20 Wenlock Road, London, England, N1 7GU"}
+        "WhatsApp", "WeChat", "DELTA", "Trinity CertTESOL", "PGCE", "20 Wenlock Road, London, England, N1 7GU"}
 INLINE = r"a|b|strong|br"
 TOKEN = re.compile(r"<!--.*?-->|<[^>]+>|[^<]+", re.S)
 
