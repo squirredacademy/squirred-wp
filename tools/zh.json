@@ -215,7 +215,6 @@
   "Last updated: 28 December 2026": "最后更新：2026 年 12 月 28 日",
   "Number of sessions (optional)": "课时数量（选填）",
   "If you become a student, we’ll keep the information we need to provide your lessons and meet our legal duties, such as tax records. If you become a teacher with us, we’ll keep the information we need to work with you and meet our legal duties.": "如果您成为学员，我们会保留为您授课及履行法律义务所需的信息，例如税务记录。如果您成为我们的教师，我们会保留与您合作及履行法律义务所需的信息。",
-  "Want to work with us? Join us as a teacher!": "想与我们共事吗？加入我们的教师团队！",
   "Tell us about your qualifications and experience, and we’ll contact you if there’s a suitable role.": "请介绍您的资质和经验。如有合适的职位，我们会与您联系。",
   "Full name": "姓名",
   "Current location (city and country)": "目前所在地（城市和国家/地区）",
@@ -272,6 +271,8 @@
   "We collect your name, email address, phone number and location, your qualifications and teaching experience, the ages you’ve taught, when you’re available, your CV and introduction video, and anything else you choose to tell us. We use this to assess your application and contact you about it. We rely on our legitimate interest in finding suitable teachers.": "我们收集您的姓名、电子邮箱、电话号码和所在地、您的资质和教学经验、您教过的学生年龄段、您可授课的时间、您的简历和自我介绍视频，以及您选择告知我们的其他信息。我们用这些信息评估您的申请并就此与您联系。我们的依据是我们在寻找合适教师方面的合法利益。",
   "You share your CV and video with us as links, so the files stay in your own account unless we need to save a copy. Please don’t include medical or other sensitive details, or your passport or bank details. If we need more information or checks later, we’ll ask you separately.": "您以链接形式与我们分享简历和视频，因此除非我们需要保存副本，文件会一直保留在您自己的账户中。请不要提供医疗或其他敏感信息，也不要提供护照或银行信息。如果之后需要更多信息或核查，我们会另行向您询问。",
   "the teachers and staff who need it to answer you, arrange lessons or consider your application": "需要这些信息来回复您、安排课程或审核您的申请的老师和工作人员",
-  "<1>Teacher applications:</1> up to 9 months after we make a decision, including any copies of your CV and video, unless you agree that we can keep them for longer.": "<1>教师申请：</1>最长保留至我们作出决定后的 9 个月，包括您的简历和视频的任何副本，除非您同意我们保留更长时间。"
+  "<1>Teacher applications:</1> up to 9 months after we make a decision, including any copies of your CV and video, unless you agree that we can keep them for longer.": "<1>教师申请：</1>最长保留至我们作出决定后的 9 个月，包括您的简历和视频的任何副本，除非您同意我们保留更长时间。",
+  "Want to work with us?": "想与我们共事吗？",
+  "Join us as a teacher!": "加入我们的教师团队！"
  }
 }

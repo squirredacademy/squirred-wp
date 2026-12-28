@@ -215,7 +215,6 @@
   "Last updated: 28 December 2026": "آخر تحديث: 28 ديسمبر 2026",
   "Number of sessions (optional)": "عدد الحصص (اختياري)",
   "If you become a student, we’ll keep the information we need to provide your lessons and meet our legal duties, such as tax records. If you become a teacher with us, we’ll keep the information we need to work with you and meet our legal duties.": "إذا أصبحت طالبًا لدينا، فسنحتفظ بالمعلومات اللازمة لتقديم دروسك والوفاء بواجباتنا القانونية، مثل السجلات الضريبية. وإذا أصبحت معلمًا لدينا، فسنحتفظ بالمعلومات اللازمة للعمل معك والوفاء بواجباتنا القانونية.",
-  "Want to work with us? Join us as a teacher!": "هل تريد العمل معنا؟ انضم إلينا معلمًا!",
   "Tell us about your qualifications and experience, and we’ll contact you if there’s a suitable role.": "أخبرنا عن مؤهلاتك وخبرتك، وسنتواصل معك إذا توفرت وظيفة مناسبة.",
   "Full name": "الاسم الكامل",
   "Current location (city and country)": "مكان إقامتك الحالي (المدينة والبلد)",
@@ -272,6 +271,8 @@
   "We collect your name, email address, phone number and location, your qualifications and teaching experience, the ages you’ve taught, when you’re available, your CV and introduction video, and anything else you choose to tell us. We use this to assess your application and contact you about it. We rely on our legitimate interest in finding suitable teachers.": "نجمع اسمك وعنوان بريدك الإلكتروني ورقم هاتفك ومكان إقامتك، ومؤهلاتك وخبرتك في التدريس، والفئات العمرية التي درّستها، وأوقات توفرك، وسيرتك الذاتية وفيديو التعريف بنفسك، وأي شيء آخر تختار إخبارنا به. ونستخدم ذلك لتقييم طلبك والتواصل معك بشأنه. ونعتمد في ذلك على مصلحتنا المشروعة في العثور على معلمين مناسبين.",
   "You share your CV and video with us as links, so the files stay in your own account unless we need to save a copy. Please don’t include medical or other sensitive details, or your passport or bank details. If we need more information or checks later, we’ll ask you separately.": "تشاركنا سيرتك الذاتية والفيديو عبر روابط، لذا تبقى الملفات في حسابك ما لم نحتج إلى حفظ نسخة منها. يُرجى عدم إدراج معلومات طبية أو غيرها من المعلومات الحساسة، أو بيانات جواز سفرك أو حسابك المصرفي. وإذا احتجنا إلى مزيد من المعلومات أو عمليات التحقق لاحقًا، فسنطلبها منك بشكل منفصل.",
   "the teachers and staff who need it to answer you, arrange lessons or consider your application": "المعلمين والموظفين الذين يحتاجون إليها للرد عليك أو ترتيب الدروس أو النظر في طلبك",
-  "<1>Teacher applications:</1> up to 9 months after we make a decision, including any copies of your CV and video, unless you agree that we can keep them for longer.": "<1>طلبات المعلمين:</1> لمدة تصل إلى 9 أشهر بعد اتخاذ قرارنا، بما في ذلك أي نسخ من سيرتك الذاتية والفيديو، ما لم توافق على احتفاظنا بها لمدة أطول."
+  "<1>Teacher applications:</1> up to 9 months after we make a decision, including any copies of your CV and video, unless you agree that we can keep them for longer.": "<1>طلبات المعلمين:</1> لمدة تصل إلى 9 أشهر بعد اتخاذ قرارنا، بما في ذلك أي نسخ من سيرتك الذاتية والفيديو، ما لم توافق على احتفاظنا بها لمدة أطول.",
+  "Want to work with us?": "هل تريد العمل معنا؟",
+  "Join us as a teacher!": "انضم إلينا معلمًا!"
  }
 }
